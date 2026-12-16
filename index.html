@@ -26,7 +26,7 @@ h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;margin:0;line-
 .btn.hot{background:var(--wheat);color:#2A2108}
 .btn.ghost{background:transparent;border-color:var(--line);color:var(--ink)}
 .btn:hover{filter:brightness(1.12)}
-.hero h1{font-size:clamp(46px,10vw,88px);font-weight:800;background:var(--furrow);display:inline;padding:2px 10px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.hero h1{font-size:clamp(38px,8.5vw,80px);font-weight:800;background:var(--furrow);display:inline;padding:2px 10px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .hero p{margin:18px 0 0;background:var(--furrow);display:inline-block;padding:6px 12px;font-size:18px}
 .tools{position:sticky;top:0;z-index:5;background:var(--ground);border-bottom:1px solid var(--line);padding:12px 0}
 .row{display:flex;flex-wrap:wrap;gap:8px}
@@ -65,6 +65,29 @@ label{display:block;font-weight:600;font-size:14px;margin:10px 0 4px}
 @media (prefers-reduced-motion:no-preference){#splash img{animation:pop .9s cubic-bezier(.2,.8,.2,1) both}@keyframes pop{from{opacity:0;transform:scale(.82)}to{opacity:1;transform:none}}}
 .chip{border:2px solid var(--line);background:var(--card);color:var(--ink);padding:9px 14px;border-radius:999px;font:600 14px Barlow,sans-serif;cursor:pointer}
 .chip[aria-pressed=true]{background:var(--furrow);border-color:var(--furrow);color:var(--on)}
+.hero-row{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:20px}
+.hero-row>.hero{flex:1 1 0;min-width:0}
+.stat{padding:6px 10px!important;font-size:24px!important}
+.hero-art{flex:0 0 auto;width:min(30vw,210px);aspect-ratio:1;border-radius:50%;box-shadow:0 0 0 4px var(--wheat),0 0 44px rgba(255,40,40,.6)}
+.ticker{background:var(--wheat);color:#2A2108;overflow:hidden;white-space:nowrap;font:800 18px "Barlow Condensed","Arial Narrow",sans-serif;letter-spacing:.14em;padding:6px 0}
+.ticker span{display:inline-block;padding-left:100%}
+.stats{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.stat{background:var(--furrow);color:var(--on);padding:6px 14px;border-radius:6px;font:800 28px/1 "Barlow Condensed","Arial Narrow",sans-serif;border-left:4px solid var(--wheat)}
+.stat small{display:block;font:500 12px Barlow,sans-serif;opacity:.85;margin-top:2px}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:16px 0 4px}.cats .chip{white-space:nowrap}
+.sec{font-size:30px;font-weight:800;margin:20px 0 10px}
+.feat{display:flex;gap:14px;overflow-x:auto;padding-bottom:10px;scroll-snap-type:x mandatory}
+.feat .card{flex:0 0 250px;scroll-snap-align:start}
+.thumb{position:relative}
+.badge{position:absolute;top:8px;left:8px;background:#e11;color:#fff;font:800 13px "Barlow Condensed",sans-serif;letter-spacing:.08em;padding:2px 8px;border-radius:3px}
+.badge.fire{left:auto;right:8px;background:var(--wheat);color:#2A2108}
+.card:hover{transform:translateY(-4px);box-shadow:0 10px 24px rgba(0,0,0,.22)}
+.empty .btn{margin-top:12px}
+@media (prefers-reduced-motion:no-preference){
+.hero-art{animation:float 4s ease-in-out infinite}@keyframes float{50%{transform:translateY(-8px) rotate(2deg)}}
+.ticker span{animation:tick 30s linear infinite}@keyframes tick{to{transform:translateX(-100%)}}
+.card{transition:transform .2s,box-shadow .2s;animation:up .5s both}@keyframes up{from{opacity:0;transform:translateY(14px)}}
+}
 footer{border-top:1px solid var(--line);color:var(--muted);font-size:14px;padding:22px 0 40px}
 </style>
 </head>
@@ -84,12 +107,22 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:14px;paddin
       <button class="btn" id="bReg" type="button">Kayıt Ol</button>
       <button class="btn" id="bOut" type="button" hidden>Çıkış</button>
     </div>
-    <div class="hero" style="margin-top:22px">
-      <h1>🚜 fsmodaga26</h1><br>
-      <p>Tarımın En Güçlü Mod Platformu</p>
+    <div class="hero-row">
+      <div class="hero">
+        <h1>🚜 fsmodaga26</h1><br>
+        <p>Tarımın En Güçlü Mod Platformu</p>
+        <div class="stats">
+          <div class="stat"><span id="sMods">0</span><small>MOD</small></div>
+          <div class="stat"><span id="sDl">0</span><small>İNDİRME</small></div>
+          <div class="stat"><span id="sUsers">0</span><small>ÜYE</small></div>
+        </div>
+      </div>
+      <img class="hero-art" src="splash.png" alt="">
     </div>
   </div>
 </header>
+
+<div class="ticker" aria-hidden="true"><span>FS26 ✦ FS25 ✦ FS23 ✦ FS22 ✦ FS20 ✦ TRAKTÖRLER ✦ HARİTALAR ✦ ALETLER ✦ ARAÇLAR ✦ ÜCRETSİZ İNDİR ✦ KENDİ MODUNU PAYLAŞ ✦</span></div>
 
 <div class="tools"><div class="wrap row">
   <input type="search" id="q" placeholder="Mod ara…" aria-label="Mod ara">
@@ -101,6 +134,9 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:14px;paddin
 
 <div class="wrap">
   <div class="setup" id="setup">Kurulum eksik: dosyanın başındaki SUPABASE_URL ve SUPABASE_KEY alanlarını doldur.</div>
+  <div class="cats" id="cats" role="group" aria-label="Kategori"></div>
+  <section id="feat" hidden><h2 class="sec">🔥 En çok indirilenler</h2><div class="feat" id="featRow"></div></section>
+  <h2 class="sec" id="allTitle">Tüm modlar</h2>
   <div class="count" id="count"></div>
   <main class="grid" id="grid"></main>
 </div>
@@ -211,30 +247,48 @@ async function load(){
   mods = data || []; render();
 }
 
+let cat = "";
+const CATS = [["","🌾 Hepsi"],["Traktör","🚜 Traktör"],["Harita","🗺️ Harita"],["Alet","⚙️ Alet"],["Araç","🚛 Araç"]];
+function cardHtml(m, i){
+  const im = (m.gorseller || []).map(safeUrl).filter(u => u !== "#");
+  const href = m.dosya_yolu ? sb.storage.from("modlar").getPublicUrl(m.dosya_yolu).data.publicUrl : safeUrl(m.indir_link);
+  const isNew = Date.now() - new Date(m.created_at) < 7 * 86400000;
+  return `<article class="card" style="animation-delay:${Math.min(i,8) * 60}ms">
+    <div class="thumb">${im[0] ? `<img src="${esc(im[0])}" alt="${esc(m.ad)}" loading="lazy">` : esc(m.ad.charAt(0).toUpperCase())}${isNew ? `<span class="badge">YENİ</span>` : ""}${m.indirme >= 10 ? `<span class="badge fire">🔥 POPÜLER</span>` : ""}</div>
+    ${im.length > 1 ? `<div class="more">${im.slice(1).map(u => `<a href="${esc(u)}" target="_blank" rel="noopener"><img src="${esc(u)}" alt="" loading="lazy"></a>`).join("")}</div>` : ""}
+    <div class="body">
+      <h3>${esc(m.ad)}</h3>
+      <div class="meta"><span class="tag">${esc(m.oyun)}</span>${m.platform ? `<span>${esc(m.platform)}</span>` : ""}${m.kategori ? `<span>${esc(m.kategori)}</span>` : ""}</div>
+      <p>${esc(m.aciklama)}</p>
+      <div class="meta"><span>👤 ${esc(m.username || "kullanıcı")}</span><span>⬇ ${m.indirme}</span></div>
+      <div class="foot"><a class="btn" href="${esc(href)}" target="_blank" rel="noopener" data-dl="${m.id}">İndir</a>${user && user.id === m.user_id ? `<button class="btn ghost" type="button" data-del="${m.id}">Sil</button>` : ""}</div>
+    </div></article>`;
+}
 function render(){
+  $("sMods").textContent = mods.length;
+  $("sDl").textContent = mods.reduce((a, m) => a + (m.indirme || 0), 0);
+  $("sUsers").textContent = new Set(mods.map(m => m.user_id)).size;
+  $("cats").innerHTML = CATS.map(([v, l]) => `<button class="chip" type="button" data-cat="${v}" aria-pressed="${cat === v}">${l}</button>`).join("");
   const q = $("q").value.trim().toLowerCase(), g = $("fGame").value, p = $("fPlat").value;
-  let list = mods.filter(m => (!mine || (user && m.user_id === user.id)) && (!g || m.oyun === g) && (!p || m.platform === p) && (m.ad + " " + (m.aciklama||"") + " " + (m.kategori||"")).toLowerCase().includes(q));
-  if ($("fSort").value === "dl") list = [...list].sort((a,b) => b.indirme - a.indirme);
+  let list = mods.filter(m =>
+    (!mine || (user && m.user_id === user.id)) && (!g || m.oyun === g) && (!p || m.platform === p) &&
+    (!cat || (m.kategori || "").toLowerCase().includes(cat.toLowerCase())) &&
+    (m.ad + " " + (m.aciklama || "") + " " + (m.kategori || "")).toLowerCase().includes(q));
+  if ($("fSort").value === "dl") list = [...list].sort((a, b) => b.indirme - a.indirme);
+  const filtering = q || g || p || mine || cat;
+  $("feat").hidden = !!filtering || mods.length < 2;
+  $("featRow").innerHTML = [...mods].sort((a, b) => b.indirme - a.indirme).slice(0, 5).map(cardHtml).join("");
+  $("allTitle").hidden = $("feat").hidden;
   $("count").textContent = list.length + (mine ? " mod (Modlarım)" : " mod");
-  $("grid").innerHTML = list.length ? list.map(m => {
-    const im = (m.gorseller || []).map(safeUrl).filter(u => u !== "#");
-    const href = m.dosya_yolu ? sb.storage.from("modlar").getPublicUrl(m.dosya_yolu).data.publicUrl : safeUrl(m.indir_link);
-    return `<article class="card">
-      <div class="thumb">${im[0] ? `<img src="${esc(im[0])}" alt="${esc(m.ad)}" loading="lazy">` : esc(m.ad.charAt(0).toUpperCase())}</div>
-      ${im.length > 1 ? `<div class="more">${im.slice(1).map(u => `<a href="${esc(u)}" target="_blank" rel="noopener"><img src="${esc(u)}" alt="" loading="lazy"></a>`).join("")}</div>` : ""}
-      <div class="body">
-        <h3>${esc(m.ad)}</h3>
-        <div class="meta"><span class="tag">${esc(m.oyun)}</span>${m.platform ? `<span>${esc(m.platform)}</span>` : ""}${m.kategori ? `<span>${esc(m.kategori)}</span>` : ""}</div>
-        <p>${esc(m.aciklama)}</p>
-        <div class="meta"><span>👤 ${esc(m.username || "kullanıcı")}</span><span>⬇ ${m.indirme}</span></div>
-        <div class="foot"><a class="btn" href="${esc(href)}" target="_blank" rel="noopener" data-dl="${m.id}">İndir</a>${user && user.id === m.user_id ? `<button class="btn ghost" type="button" data-del="${m.id}">Sil</button>` : ""}</div>
-      </div></article>`;
-  }).join("") : `<div class="empty">${ok ? "Henüz mod yok. İlk modu sen ekle." : "Kurulum bitince modlar burada görünecek."}</div>`;
+  $("grid").innerHTML = list.length ? list.map(cardHtml).join("")
+    : `<div class="empty">${ok ? "Burada henüz mod yok." : "Kurulum bitince modlar burada görünecek."}<br>${ok && !filtering ? `<button class="btn hot" type="button" data-add>+ İlk modu sen ekle</button>` : ""}</div>`;
 }
 $("fMine").onclick = () => { mine = !mine; $("fMine").setAttribute("aria-pressed", mine); render(); };
 ["q","fSort","fGame","fPlat"].forEach(id => $(id).addEventListener("input", render));
 
-$("grid").addEventListener("click", async e => {
+document.addEventListener("click", async e => {
+  if (e.target.closest("[data-add]")) return $("bAdd").click();
+  const c = e.target.closest("[data-cat]"); if (c) { cat = c.dataset.cat; return render(); }
   const d = e.target.closest("[data-dl]");
   if (d) { const m = mods.find(x => x.id === d.dataset.dl); if (m) { m.indirme++; sb.rpc("indirme_artir", { mod_id: m.id }); setTimeout(render, 300); } return; }
   const x = e.target.closest("[data-del]");
