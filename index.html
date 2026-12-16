@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1a0606">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="fsmodaga26">
+<title>fsmodaga26</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ground:#E8EDE0;--card:#F8FAF4;--ink:#1F2A14;--muted:#5B6650;--furrow:#2E3F1C;--crop:#6E9A3B;--wheat:#E2AE32;--line:#C9D2BD;--on:#F3F6EC;--bad:#B3261E}
+@media (prefers-color-scheme:dark){:root{--ground:#161C10;--card:#1F2717;--ink:#E8EEDD;--muted:#A3AE95;--furrow:#0F1409;--crop:#7FAE48;--wheat:#E8B93F;--line:#344027;--bad:#F2877F}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);font:400 16px/1.5 Barlow,system-ui,sans-serif;padding-top:env(safe-area-inset-top,0)}
+h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;margin:0;line-height:1.05}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+.top{background:repeating-linear-gradient(100deg,var(--furrow) 0 28px,#38501F 28px 56px);color:var(--on);border-bottom:6px solid var(--wheat);padding:14px 0 34px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;align-items:center}
+.bar .who{margin-right:auto;background:var(--furrow);padding:4px 10px;border-radius:4px;font-size:14px}
+.btn{border:2px solid transparent;background:var(--furrow);color:var(--on);padding:9px 14px;border-radius:5px;font:600 15px Barlow,sans-serif;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.hot{background:var(--wheat);color:#2A2108}
+.btn.ghost{background:transparent;border-color:var(--line);color:var(--ink)}
+.btn:hover{filter:brightness(1.12)}
+.hero h1{font-size:clamp(46px,10vw,88px);font-weight:800;background:var(--furrow);display:inline;padding:2px 10px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.hero p{margin:18px 0 0;background:var(--furrow);display:inline-block;padding:6px 12px;font-size:18px}
+.tools{position:sticky;top:0;z-index:5;background:var(--ground);border-bottom:1px solid var(--line);padding:12px 0}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:6px;padding:10px 12px;width:100%}
+.tools input{flex:1 1 200px;width:auto;min-width:0}.tools select{width:auto;flex:0 0 auto}
+input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:3px solid var(--wheat);outline-offset:2px}
+.count{color:var(--muted);font-size:14px;margin:18px 0 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px;padding-bottom:56px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
+.thumb{aspect-ratio:16/9;background:repeating-linear-gradient(100deg,var(--crop) 0 18px,#5F8A31 18px 36px);display:flex;align-items:center;justify-content:center;font:800 64px "Barlow Condensed",sans-serif;color:rgba(255,255,255,.85)}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.more{display:flex;gap:4px;padding:4px 4px 0}.more img{width:48px;height:36px;object-fit:cover;border-radius:3px}
+.body{padding:12px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h3{font-size:26px;font-weight:800}
+.meta{display:flex;flex-wrap:wrap;gap:6px;font-size:13px;color:var(--muted);align-items:center}
+.tag{background:var(--wheat);color:#2A2108;padding:1px 8px;border-radius:3px;font-weight:600}
+.card p{margin:0;font-size:15px;flex:1;white-space:pre-line;overflow-wrap:anywhere}
+.foot{display:flex;gap:8px}.foot .btn{flex:1;text-align:center}
+.empty{grid-column:1/-1;padding:36px 0;color:var(--muted)}
+dialog{border:0;border-radius:8px;background:var(--card);color:var(--ink);width:min(460px,94vw);max-height:92vh;padding:20px}
+dialog::backdrop{background:rgba(0,0,0,.55)}
+dialog h2{font-size:34px;margin-bottom:12px}
+label{display:block;font-weight:600;font-size:14px;margin:10px 0 4px}
+.hint{font-size:13px;color:var(--muted);margin:6px 0 0}
+.err{color:var(--bad);font-size:14px;min-height:20px;margin:8px 0 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.modes{display:flex;gap:14px;margin:6px 0}.modes label{display:flex;gap:6px;align-items:center;font-weight:500;margin:0}.modes input{width:auto}
+.actions{display:flex;gap:8px;margin-top:14px}.actions .btn{flex:1}
+.setup{background:var(--wheat);color:#2A2108;padding:12px 16px;border-radius:6px;margin:16px 0;display:none}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0));transform:translateX(-50%);background:var(--furrow);color:var(--on);padding:10px 16px;border-radius:6px;display:none;z-index:20;max-width:90vw}
+#splash{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:radial-gradient(ellipse at 50% 55%,#4a0a0a 0%,#1a0606 55%,#090202 100%);transition:opacity .5s}
+#splash.out{opacity:0;pointer-events:none}
+#splash h2{font:800 italic clamp(64px,22vw,120px)/1 "Barlow Condensed","Arial Narrow",sans-serif;letter-spacing:.08em;margin:0 0 0 .08em;background:linear-gradient(180deg,#fff 0%,#d4d4d4 47%,#ff2d2d 53%,#a80000 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 0 #000)}
+#splash .slash{width:min(70vw,360px);height:7px;background:#e11;transform:skewX(-28deg);box-shadow:0 0 18px #f00;margin-bottom:14px}
+#splash img{width:min(78vw,420px);height:auto;aspect-ratio:1;border-radius:50%;box-shadow:0 0 50px rgba(255,30,30,.5)}
+@media (prefers-reduced-motion:no-preference){#splash img{animation:pop .9s cubic-bezier(.2,.8,.2,1) both}@keyframes pop{from{opacity:0;transform:scale(.82)}to{opacity:1;transform:none}}}
+.chip{border:2px solid var(--line);background:var(--card);color:var(--ink);padding:9px 14px;border-radius:999px;font:600 14px Barlow,sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--furrow);border-color:var(--furrow);color:var(--on)}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:14px;padding:22px 0 40px}
+</style>
+</head>
+<body>
+
+<div id="splash" aria-label="Yükleniyor">
+  <h2>MODS</h2><div class="slash"></div>
+  <img src="splash.png" alt="FS_MODAGA_26">
+</div>
+
+<header class="top">
+  <div class="wrap">
+    <div class="bar">
+      <span class="who" id="who" hidden></span>
+      <button class="btn hot" id="bAdd" type="button">+ Mod Ekle</button>
+      <button class="btn" id="bLogin" type="button">Giriş Yap</button>
+      <button class="btn" id="bReg" type="button">Kayıt Ol</button>
+      <button class="btn" id="bOut" type="button" hidden>Çıkış</button>
+    </div>
+    <div class="hero" style="margin-top:22px">
+      <h1>🚜 fsmodaga26</h1><br>
+      <p>Tarımın En Güçlü Mod Platformu</p>
+    </div>
+  </div>
+</header>
+
+<div class="tools"><div class="wrap row">
+  <input type="search" id="q" placeholder="Mod ara…" aria-label="Mod ara">
+  <button class="chip" id="fMine" type="button" aria-pressed="false" hidden>Modlarım</button>
+  <select id="fSort" aria-label="Sıralama"><option value="new">🆕 En yeni</option><option value="dl">⬇ En çok indirilen</option></select>
+  <select id="fGame" aria-label="Oyun"><option value="">Tüm oyunlar</option><option>FS26</option><option>FS25</option><option>FS23</option><option>FS22</option><option>FS20</option></select>
+  <select id="fPlat" aria-label="Platform"><option value="">Tüm platformlar</option><option>Android</option><option>PC</option><option>Android + PC</option></select>
+</div></div>
+
+<div class="wrap">
+  <div class="setup" id="setup">Kurulum eksik: dosyanın başındaki SUPABASE_URL ve SUPABASE_KEY alanlarını doldur.</div>
+  <div class="count" id="count"></div>
+  <main class="grid" id="grid"></main>
+</div>
+
+<footer><div class="wrap">Modların hakları yapımcılarına aittir. Sadece kendi yaptığın ya da paylaşma izni olan modları ekle.</div></footer>
+
+<!-- Giriş / Kayıt -->
+<dialog id="dAuth">
+  <h2 id="aTitle">Giriş Yap</h2>
+  <div id="aUserBox"><label for="aUser">Kullanıcı adı *</label><input id="aUser" maxlength="24" autocomplete="username"></div>
+  <label for="aMail">E-posta</label><input id="aMail" type="email" autocomplete="email">
+  <label for="aPass">Şifre</label><input id="aPass" type="password" minlength="6" autocomplete="current-password">
+  <div class="err" id="aErr"></div>
+  <div class="actions"><button class="btn ghost" type="button" data-close>İptal</button><button class="btn" id="aGo" type="button">Giriş Yap</button></div>
+  <p class="hint"><a href="#" id="aSwap" style="color:var(--ink)"></a></p>
+</dialog>
+
+<!-- Mod Ekle -->
+<dialog id="dAdd">
+  <h2>Mod Ekle</h2>
+  <label for="mAd">Mod adı *</label><input id="mAd" maxlength="80">
+  <div class="two">
+    <div><label for="mGame">Oyun *</label><select id="mGame"><option>FS26</option><option selected>FS25</option><option>FS23</option><option>FS22</option><option>FS20</option></select></div>
+    <div><label for="mPlat">Platform</label><select id="mPlat"><option>Android</option><option selected>PC</option><option>Android + PC</option></select></div>
+  </div>
+  <label for="mCat">Kategori</label><input id="mCat" placeholder="Traktör, Harita, Alet…" maxlength="30">
+  <label for="mDesc">Açıklama</label><textarea id="mDesc" rows="3" maxlength="1000"></textarea>
+  <label for="mImg">Görseller (en fazla 4, ilki kapak olur)</label><input id="mImg" type="file" accept="image/*" multiple>
+  <label for="mImgUrl">veya görsel linkleri (aralarında boşluk bırak)</label><input id="mImgUrl" placeholder="https://…">
+  <label>Mod nasıl eklenecek?</label>
+  <div class="modes"><label><input type="radio" name="how" value="link" checked>🔗 Link yapıştır (büyük modlar)</label><label><input type="radio" name="how" value="file">📦 Dosya yükle (en fazla 50 MB)</label></div>
+  <div id="wLink"><label for="mLink">İndirme linki * (Drive, Mediafire, Mega vb.)</label><input id="mLink" placeholder="https://…"></div>
+  <div id="wFile" hidden><label for="mFile">Mod dosyası * (.apk .zip .rar .7z)</label><input id="mFile" type="file" accept=".apk,.zip,.rar,.7z"></div>
+  <p class="hint">Modu Google Drive, Mediafire veya Mega’ya yükleyip herkese açık indirme linkini yapıştır.</p>
+  <div class="err" id="mErr"></div>
+  <div class="actions"><button class="btn ghost" type="button" data-close>İptal</button><button class="btn" id="mGo" type="button">Kaydet</button></div>
+</dialog>
+
+<div id="toast" role="status"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/dist/umd/supabase.min.js"></script>
+<script>
+/* ===== AYAR: Supabase > Project Settings > API sayfasından kopyala ===== */
+const SUPABASE_URL = "https://hsxrncaiaotehszqxios.supabase.co";
+const SUPABASE_KEY = "sb_publishable_C4yIQT8KLbCZkqnI4cqVOw_EOEPvwC6";
+/* ====================================================================== */
+
+const $ = id => document.getElementById(id);
+const ok = !SUPABASE_URL.startsWith("BURAYA");
+const sb = ok ? supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
+let user = null, mods = [], mode = "login", mine = false;
+if (!ok) $("setup").style.display = "block";
+
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const safeUrl = u => /^https?:\/\//i.test(u) ? u : "#";
+function toast(t){ const e=$("toast"); e.textContent=t; e.style.display="block"; clearTimeout(toast.t); toast.t=setTimeout(()=>e.style.display="none",3200); }
+function need(){ if(!ok){ toast("Önce Supabase ayarlarını yap."); return false } return true }
+
+/* ---- Oturum ---- */
+function paintUser(){
+  const name = user?.user_metadata?.username;
+  $("who").hidden = !user; $("who").textContent = user ? "👤 " + (name || user.email) : "";
+  $("bLogin").hidden = $("bReg").hidden = !!user; $("bOut").hidden = !user;
+  $("fMine").hidden = !user; if (!user) mine = false; $("fMine").setAttribute("aria-pressed", mine);
+  render();
+}
+if (ok) {
+  sb.auth.getSession().then(({data}) => { user = data.session?.user || null; paintUser(); });
+  sb.auth.onAuthStateChange((_e, s) => { user = s?.user || null; paintUser(); });
+}
+
+function openAuth(m){
+  if(!need()) return;
+  mode = m; $("aErr").textContent = "";
+  $("aTitle").textContent = m === "login" ? "Giriş Yap" : "Kayıt Ol";
+  $("aGo").textContent = m === "login" ? "Giriş Yap" : "Kayıt Ol";
+  $("aUserBox").hidden = m === "login";
+  $("aSwap").textContent = m === "login" ? "Hesabın yok mu? Kayıt Ol" : "Zaten hesabın var mı? Giriş Yap";
+  $("aPass").autocomplete = m === "login" ? "current-password" : "new-password";
+  $("dAuth").showModal();
+}
+$("bLogin").onclick = () => openAuth("login");
+$("bReg").onclick = () => openAuth("reg");
+$("aSwap").onclick = e => { e.preventDefault(); openAuth(mode === "login" ? "reg" : "login"); };
+$("bOut").onclick = async () => { await sb.auth.signOut(); toast("Çıkış yapıldı."); };
+document.querySelectorAll("[data-close]").forEach(b => b.onclick = () => b.closest("dialog").close());
+
+$("aGo").onclick = async () => {
+  const email = $("aMail").value.trim(), password = $("aPass").value, username = $("aUser").value.trim();
+  $("aErr").textContent = "";
+  if (!email || password.length < 6) return $("aErr").textContent = "E-posta ve en az 6 karakterli şifre gir.";
+  if (mode === "reg" && username.length < 3) return $("aErr").textContent = "Kullanıcı adı en az 3 karakter olmalı.";
+  $("aGo").disabled = true;
+  const r = mode === "login"
+    ? await sb.auth.signInWithPassword({ email, password })
+    : await sb.auth.signUp({ email, password, options: { data: { username } } });
+  $("aGo").disabled = false;
+  if (r.error) return $("aErr").textContent = r.error.message;
+  if (mode === "reg" && !r.data.session) { $("dAuth").close(); return toast("Kayıt tamam. E-postana gelen linke tıkla, sonra giriş yap."); }
+  $("dAuth").close(); toast("Hoş geldin!");
+};
+
+/* ---- Modları yükle ve göster ---- */
+async function load(){
+  if(!ok) return render();
+  const { data, error } = await sb.from("mods").select("*").order("created_at", { ascending:false }).limit(500);
+  if (error) toast("Modlar yüklenemedi: " + error.message);
+  mods = data || []; render();
+}
+
+function render(){
+  const q = $("q").value.trim().toLowerCase(), g = $("fGame").value, p = $("fPlat").value;
+  let list = mods.filter(m => (!mine || (user && m.user_id === user.id)) && (!g || m.oyun === g) && (!p || m.platform === p) && (m.ad + " " + (m.aciklama||"") + " " + (m.kategori||"")).toLowerCase().includes(q));
+  if ($("fSort").value === "dl") list = [...list].sort((a,b) => b.indirme - a.indirme);
+  $("count").textContent = list.length + (mine ? " mod (Modlarım)" : " mod");
+  $("grid").innerHTML = list.length ? list.map(m => {
+    const im = (m.gorseller || []).map(safeUrl).filter(u => u !== "#");
+    const href = m.dosya_yolu ? sb.storage.from("modlar").getPublicUrl(m.dosya_yolu).data.publicUrl : safeUrl(m.indir_link);
+    return `<article class="card">
+      <div class="thumb">${im[0] ? `<img src="${esc(im[0])}" alt="${esc(m.ad)}" loading="lazy">` : esc(m.ad.charAt(0).toUpperCase())}</div>
+      ${im.length > 1 ? `<div class="more">${im.slice(1).map(u => `<a href="${esc(u)}" target="_blank" rel="noopener"><img src="${esc(u)}" alt="" loading="lazy"></a>`).join("")}</div>` : ""}
+      <div class="body">
+        <h3>${esc(m.ad)}</h3>
+        <div class="meta"><span class="tag">${esc(m.oyun)}</span>${m.platform ? `<span>${esc(m.platform)}</span>` : ""}${m.kategori ? `<span>${esc(m.kategori)}</span>` : ""}</div>
+        <p>${esc(m.aciklama)}</p>
+        <div class="meta"><span>👤 ${esc(m.username || "kullanıcı")}</span><span>⬇ ${m.indirme}</span></div>
+        <div class="foot"><a class="btn" href="${esc(href)}" target="_blank" rel="noopener" data-dl="${m.id}">İndir</a>${user && user.id === m.user_id ? `<button class="btn ghost" type="button" data-del="${m.id}">Sil</button>` : ""}</div>
+      </div></article>`;
+  }).join("") : `<div class="empty">${ok ? "Henüz mod yok. İlk modu sen ekle." : "Kurulum bitince modlar burada görünecek."}</div>`;
+}
+$("fMine").onclick = () => { mine = !mine; $("fMine").setAttribute("aria-pressed", mine); render(); };
+["q","fSort","fGame","fPlat"].forEach(id => $(id).addEventListener("input", render));
+
+$("grid").addEventListener("click", async e => {
+  const d = e.target.closest("[data-dl]");
+  if (d) { const m = mods.find(x => x.id === d.dataset.dl); if (m) { m.indirme++; sb.rpc("indirme_artir", { mod_id: m.id }); setTimeout(render, 300); } return; }
+  const x = e.target.closest("[data-del]");
+  if (x && confirm("Bu mod silinsin mi?")) {
+    const { error } = await sb.from("mods").delete().eq("id", x.dataset.del);
+    if (error) return toast(error.message);
+    toast("Mod silindi."); load();
+  }
+});
+
+/* ---- Mod ekle ---- */
+$("bAdd").onclick = () => {
+  if (!need()) return;
+  if (!user) { toast("Mod eklemek için önce giriş yap."); return openAuth("login"); }
+  $("mErr").textContent = ""; $("dAdd").showModal();
+};
+document.querySelectorAll("[name=how]").forEach(r => r.onchange = () => {
+  const f = document.querySelector("[name=how]:checked").value === "file";
+  $("wFile").hidden = !f; $("wLink").hidden = f;
+});
+const safeName = n => n.replace(/[^a-zA-Z0-9._-]/g, "_");
+
+$("mGo").onclick = async () => {
+  const err = t => { $("mErr").textContent = t; $("mGo").disabled = false; };
+  $("mErr").textContent = ""; $("mGo").disabled = true;
+  const ad = $("mAd").value.trim(), how = document.querySelector("[name=how]:checked").value;
+  if (!ad) return err("Mod adı yaz.");
+  const imgs = [...$("mImg").files], urls = $("mImgUrl").value.trim().split(/\s+/).filter(Boolean);
+  if (imgs.length + urls.length > 4) return err("En fazla 4 görsel ekleyebilirsin.");
+  if (imgs.some(f => f.size > 5 * 1024 * 1024)) return err("Her görsel en fazla 5 MB olmalı.");
+  if (urls.some(u => !/^https?:\/\//i.test(u))) return err("Görsel linkleri http ile başlamalı.");
+  let link = null, file = $("mFile").files[0];
+  if (how === "link") { link = $("mLink").value.trim(); if (!/^https?:\/\//i.test(link)) return err("Geçerli bir indirme linki yapıştır."); }
+  else {
+    if (!file) return err("Bir mod dosyası seç.");
+    if (!/\.(apk|zip|rar|7z)$/i.test(file.name)) return err("Sadece .apk .zip .rar .7z yüklenebilir.");
+    if (file.size > 50 * 1024 * 1024) return err("Dosya 50 MB’dan büyük. Linkle eklemeyi dene.");
+  }
+  try {
+    const gorseller = [...urls];
+    for (const [i, f] of imgs.entries()) {
+      const path = `${user.id}/${Date.now()}-${i}-${safeName(f.name)}`;
+      const up = await sb.storage.from("gorseller").upload(path, f);
+      if (up.error) throw up.error;
+      gorseller.splice(i, 0, sb.storage.from("gorseller").getPublicUrl(path).data.publicUrl);
+    }
+    let dosya_yolu = null;
+    if (how === "file") {
+      dosya_yolu = `${user.id}/${Date.now()}-${safeName(file.name)}`;
+      const up = await sb.storage.from("modlar").upload(dosya_yolu, file);
+      if (up.error) throw up.error;
+    }
+    const { error } = await sb.from("mods").insert({
+      username: user.user_metadata?.username || user.email.split("@")[0],
+      ad, oyun: $("mGame").value, platform: $("mPlat").value,
+      kategori: $("mCat").value.trim() || null, aciklama: $("mDesc").value.trim() || null,
+      gorseller: gorseller.slice(0, 4), indir_link: link, dosya_yolu
+    });
+    if (error) throw error;
+    $("dAdd").close(); ["mAd","mCat","mDesc","mImgUrl","mLink"].forEach(i => $(i).value = ""); $("mImg").value = $("mFile").value = "";
+    toast("Mod eklendi!"); load();
+  } catch (e) { return err(e.message || "Bir hata oldu."); }
+  $("mGo").disabled = false;
+};
+
+load();
+
+/* Açılış ekranı + uygulama kurulumu */
+const hideSplash = () => { const s = $("splash"); if (!s || s.classList.contains("out")) return; s.classList.add("out"); setTimeout(() => s.remove(), 600); };
+window.addEventListener("load", () => setTimeout(hideSplash, 1800));
+setTimeout(hideSplash, 4000);
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+</script>
+</body>
+</html>
