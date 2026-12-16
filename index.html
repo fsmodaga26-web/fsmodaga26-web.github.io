@@ -3,17 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#1a0606">
+<meta name="theme-color" content="#1d1d1b">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="fsmodaga26">
-<title>fsmodaga26</title>
+<title>FS_MODAGA_26</title>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--ground:#E8EDE0;--card:#F8FAF4;--ink:#1F2A14;--muted:#5B6650;--furrow:#2E3F1C;--crop:#6E9A3B;--wheat:#E2AE32;--line:#C9D2BD;--on:#F3F6EC;--bad:#B3261E}
-@media (prefers-color-scheme:dark){:root{--ground:#161C10;--card:#1F2717;--ink:#E8EEDD;--muted:#A3AE95;--furrow:#0F1409;--crop:#7FAE48;--wheat:#E8B93F;--line:#344027;--bad:#F2877F}}
+:root{--ground:#ECECEC;--card:#fff;--ink:#1e1e1e;--muted:#6b6b6b;--furrow:#1d1d1b;--crop:#78b22d;--wheat:#78b22d;--line:#d9d9d9;--on:#fff;--bad:#B3261E}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 body{margin:0;background:var(--ground);color:var(--ink);font:400 16px/1.5 Barlow,system-ui,sans-serif;padding-top:env(safe-area-inset-top,0)}
@@ -88,6 +87,37 @@ label{display:block;font-weight:600;font-size:14px;margin:10px 0 4px}
 .ticker span{animation:tick 30s linear infinite}@keyframes tick{to{transform:translateX(-100%)}}
 .card{transition:transform .2s,box-shadow .2s;animation:up .5s both}@keyframes up{from{opacity:0;transform:translateY(14px)}}
 }
+html{color-scheme:light}
+.top{background:#1d1d1b;border-bottom:5px solid var(--crop);padding:0;color:#fff}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 0}
+.brand{display:flex;align-items:center;gap:10px;margin-right:auto;font:800 italic clamp(26px,7vw,40px)/1 "Barlow Condensed","Arial Narrow",sans-serif;letter-spacing:.04em;color:#fff;text-decoration:none}
+.brand b{color:var(--crop)}
+.yt{width:42px;height:30px;flex:0 0 auto}
+.bar .who{margin:0;background:#333;font-size:14px;color:#fff}
+.top .btn{background:#3a3a38}.top .btn.hot{background:var(--crop);color:#fff}
+.banner{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:8px 0 22px}
+.banner>div{flex:1 1 0;min-width:0}
+.banner h1{font-size:clamp(30px,7vw,54px);font-weight:800;text-transform:uppercase;margin:0}
+.banner h1 em{color:var(--crop);font-style:normal}
+.stat{background:#2b2b29;border-left-color:var(--crop)}
+.hero-art{box-shadow:0 0 0 3px var(--crop),0 0 36px rgba(120,178,45,.45)}
+.ticker{background:var(--crop);color:#fff}
+.tools{background:#fff}
+.tag{background:var(--crop);color:#fff}
+.btn.hot{background:var(--crop);color:#fff}
+.card .btn{background:var(--crop);color:#fff}.card .btn.ghost{background:transparent;color:var(--ink)}
+.actions .btn:not(.ghost){background:var(--crop);color:#fff}
+.cats .chip{background:transparent;border:0;border-bottom:3px solid transparent;border-radius:0;font-weight:800;text-transform:uppercase;letter-spacing:.04em}
+.cats .chip[aria-pressed=true]{background:transparent;color:var(--crop);border-bottom-color:var(--crop)}
+#fMine[aria-pressed=true]{background:var(--crop);border-color:var(--crop);color:#fff}
+.sec{text-transform:uppercase;border-left:6px solid var(--crop);padding-left:10px}
+.com{border-bottom:1px solid var(--line);padding:8px 0}.com p{margin:4px 0 0;white-space:pre-line;overflow-wrap:anywhere}.com small{color:var(--muted)}
+.lnk{background:none;border:0;color:var(--bad);cursor:pointer;font:inherit;font-size:13px}
+#cForm .btn:not(.ghost){background:var(--crop);color:#fff}
+.card{background:#fff;border-radius:4px}
+.card h3{font-size:24px;text-transform:uppercase}
+.thumb{background:linear-gradient(135deg,#2b2b29,#3f5a1d)}
+.badge{background:var(--crop)}.badge.fire{background:#f0a30a;color:#fff}
 footer{border-top:1px solid var(--line);color:var(--muted);font-size:14px;padding:22px 0 40px}
 </style>
 </head>
@@ -98,29 +128,27 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:14px;paddin
   <img src="splash.png" alt="FS_MODAGA_26">
 </div>
 
-<header class="top">
-  <div class="wrap">
-    <div class="bar">
-      <span class="who" id="who" hidden></span>
-      <button class="btn hot" id="bAdd" type="button">+ Mod Ekle</button>
-      <button class="btn" id="bLogin" type="button">Giriş Yap</button>
-      <button class="btn" id="bReg" type="button">Kayıt Ol</button>
-      <button class="btn" id="bOut" type="button" hidden>Çıkış</button>
-    </div>
-    <div class="hero-row">
-      <div class="hero">
-        <h1>🚜 fsmodaga26</h1><br>
-        <p>Tarımın En Güçlü Mod Platformu</p>
-        <div class="stats">
-          <div class="stat"><span id="sMods">0</span><small>MOD</small></div>
-          <div class="stat"><span id="sDl">0</span><small>İNDİRME</small></div>
-          <div class="stat"><span id="sUsers">0</span><small>ÜYE</small></div>
-        </div>
-      </div>
-      <img class="hero-art" src="splash.png" alt="">
-    </div>
+<header class="top"><div class="wrap">
+  <div class="bar">
+    <a class="brand" href="./" aria-label="FS_MODAGA_26"><svg class="yt" viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="5" fill="#f00"/><path d="M11 5.5v9l8-4.5z" fill="#fff"/></svg><span>FS_<b>MODAGA</b>_26</span></a>
+    <span class="who" id="who" hidden></span>
+    <button class="btn hot" id="bAdd" type="button">+ Mod Ekle</button>
+    <button class="btn" id="bLogin" type="button">Giriş Yap</button>
+    <button class="btn" id="bReg" type="button">Kayıt Ol</button>
+    <button class="btn" id="bOut" type="button" hidden>Çıkış</button>
   </div>
-</header>
+  <div class="banner">
+    <div>
+      <h1>Tarımın en güçlü <em>mod</em> platformu</h1>
+      <div class="stats">
+        <div class="stat"><span id="sMods">0</span><small>MOD</small></div>
+        <div class="stat"><span id="sDl">0</span><small>İNDİRME</small></div>
+        <div class="stat"><span id="sUsers">0</span><small>ÜYE</small></div>
+      </div>
+    </div>
+    <img class="hero-art" src="splash.png" alt="">
+  </div>
+</div></header>
 
 <div class="ticker" aria-hidden="true"><span>FS26 ✦ FS25 ✦ FS23 ✦ FS22 ✦ FS20 ✦ TRAKTÖRLER ✦ HARİTALAR ✦ ALETLER ✦ ARAÇLAR ✦ ÜCRETSİZ İNDİR ✦ KENDİ MODUNU PAYLAŞ ✦</span></div>
 
@@ -173,6 +201,18 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:14px;paddin
   <p class="hint">Modu Google Drive, Mediafire veya Mega’ya yükleyip herkese açık indirme linkini yapıştır.</p>
   <div class="err" id="mErr"></div>
   <div class="actions"><button class="btn ghost" type="button" data-close>İptal</button><button class="btn" id="mGo" type="button">Kaydet</button></div>
+</dialog>
+
+<!-- Yorumlar -->
+<dialog id="dCom">
+  <h2 id="cTitle">Yorumlar</h2>
+  <div id="cList" style="max-height:40vh;overflow:auto"></div>
+  <div id="cForm">
+    <label for="cText">Yorumun</label><textarea id="cText" rows="2" maxlength="500"></textarea>
+    <div class="err" id="cErr"></div>
+    <div class="actions"><button class="btn ghost" type="button" data-close>Kapat</button><button class="btn" id="cGo" type="button">Gönder</button></div>
+  </div>
+  <p class="hint" id="cLogin" hidden>Yorum yazmak için önce giriş yap.</p>
 </dialog>
 
 <div id="toast" role="status"></div>
@@ -244,10 +284,10 @@ async function load(){
   if(!ok) return render();
   const { data, error } = await sb.from("mods").select("*").order("created_at", { ascending:false }).limit(500);
   if (error) toast("Modlar yüklenemedi: " + error.message);
-  mods = data || []; render();
+  mods = data || []; render(); loadCounts();
 }
 
-let cat = "";
+let cat = "", comCount = {}, comMod = null;
 const CATS = [["","🌾 Hepsi"],["Traktör","🚜 Traktör"],["Harita","🗺️ Harita"],["Alet","⚙️ Alet"],["Araç","🚛 Araç"]];
 function cardHtml(m, i){
   const im = (m.gorseller || []).map(safeUrl).filter(u => u !== "#");
@@ -261,7 +301,7 @@ function cardHtml(m, i){
       <div class="meta"><span class="tag">${esc(m.oyun)}</span>${m.platform ? `<span>${esc(m.platform)}</span>` : ""}${m.kategori ? `<span>${esc(m.kategori)}</span>` : ""}</div>
       <p>${esc(m.aciklama)}</p>
       <div class="meta"><span>👤 ${esc(m.username || "kullanıcı")}</span><span>⬇ ${m.indirme}</span></div>
-      <div class="foot"><a class="btn" href="${esc(href)}" target="_blank" rel="noopener" data-dl="${m.id}">İndir</a>${user && user.id === m.user_id ? `<button class="btn ghost" type="button" data-del="${m.id}">Sil</button>` : ""}</div>
+      <div class="foot"><a class="btn" href="${esc(href)}" target="_blank" rel="noopener" data-dl="${m.id}">İndir</a><button class="btn ghost" type="button" data-com="${m.id}">💬 ${comCount[m.id] || 0}</button>${user && user.id === m.user_id ? `<button class="btn ghost" type="button" data-del="${m.id}">Sil</button>` : ""}</div>
     </div></article>`;
 }
 function render(){
@@ -283,12 +323,43 @@ function render(){
   $("grid").innerHTML = list.length ? list.map(cardHtml).join("")
     : `<div class="empty">${ok ? "Burada henüz mod yok." : "Kurulum bitince modlar burada görünecek."}<br>${ok && !filtering ? `<button class="btn hot" type="button" data-add>+ İlk modu sen ekle</button>` : ""}</div>`;
 }
+async function loadCounts(){
+  if (!ok) return;
+  const { data } = await sb.from("yorumlar").select("mod_id").limit(5000);
+  if (!data) return;
+  comCount = {}; data.forEach(r => comCount[r.mod_id] = (comCount[r.mod_id] || 0) + 1); render();
+}
+async function paintCom(){
+  const { data, error } = await sb.from("yorumlar").select("*").eq("mod_id", comMod).order("created_at", { ascending: true });
+  if (error) { $("cList").innerHTML = `<p class="err">${esc(error.message)}</p>`; return; }
+  comCount[comMod] = data.length;
+  $("cList").innerHTML = data.length ? data.map(c => `<div class="com"><b>${esc(c.username || "kullanıcı")}</b> <small>${new Date(c.created_at).toLocaleDateString("tr-TR")}</small>${user && user.id === c.user_id ? ` <button class="lnk" type="button" data-cdel="${c.id}">Sil</button>` : ""}<p>${esc(c.metin)}</p></div>`).join("") : `<p class="hint">Henüz yorum yok. İlk yorumu sen yaz.</p>`;
+  render();
+}
+async function openCom(id){
+  const m = mods.find(x => x.id === id); if (!m) return;
+  comMod = id; $("cTitle").textContent = "💬 " + m.ad; $("cErr").textContent = ""; $("cText").value = "";
+  $("cForm").hidden = !user; $("cLogin").hidden = !!user;
+  $("cList").innerHTML = `<p class="hint">Yükleniyor…</p>`; $("dCom").showModal(); await paintCom();
+}
+$("cGo").onclick = async () => {
+  const metin = $("cText").value.trim();
+  if (!metin) return $("cErr").textContent = "Bir şeyler yaz.";
+  $("cGo").disabled = true;
+  const { error } = await sb.from("yorumlar").insert({ mod_id: comMod, metin, username: user.user_metadata?.username || user.email.split("@")[0] });
+  $("cGo").disabled = false;
+  if (error) return $("cErr").textContent = error.message;
+  $("cText").value = ""; $("cErr").textContent = ""; paintCom();
+};
 $("fMine").onclick = () => { mine = !mine; $("fMine").setAttribute("aria-pressed", mine); render(); };
 ["q","fSort","fGame","fPlat"].forEach(id => $(id).addEventListener("input", render));
 
 document.addEventListener("click", async e => {
   if (e.target.closest("[data-add]")) return $("bAdd").click();
   const c = e.target.closest("[data-cat]"); if (c) { cat = c.dataset.cat; return render(); }
+  const cm = e.target.closest("[data-com]"); if (cm) return openCom(cm.dataset.com);
+  const cd = e.target.closest("[data-cdel]");
+  if (cd) { const { error } = await sb.from("yorumlar").delete().eq("id", cd.dataset.cdel); if (error) return toast(error.message); return paintCom(); }
   const d = e.target.closest("[data-dl]");
   if (d) { const m = mods.find(x => x.id === d.dataset.dl); if (m) { m.indirme++; sb.rpc("indirme_artir", { mod_id: m.id }); setTimeout(render, 300); } return; }
   const x = e.target.closest("[data-del]");
