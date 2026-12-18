@@ -215,6 +215,15 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:14px;paddin
   <p class="hint" id="cLogin" hidden>Yorum yazmak için önce giriş yap.</p>
 </dialog>
 
+<dialog id="dDl">
+  <h2>İndirme</h2>
+  <p style="margin:0 0 10px">Uygulamanın içinde indirme başlamıyor. Linki Chrome’da açarak indir.</p>
+  <input id="dlUrl" readonly>
+  <div class="actions" style="flex-wrap:wrap"><button class="btn" id="dlCopy" type="button">📋 Linki kopyala</button><button class="btn" id="dlOpen" type="button">🌐 Chrome’da aç</button></div>
+  <p class="hint">Chrome açılmazsa: linki kopyala, Chrome’u aç, adres çubuğuna yapıştırıp git.</p>
+  <div class="actions"><button class="btn ghost" type="button" data-close>Kapat</button></div>
+</dialog>
+
 <div id="toast" role="status"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/dist/umd/supabase.min.js"></script>
@@ -351,6 +360,19 @@ $("cGo").onclick = async () => {
   if (error) return $("cErr").textContent = error.message;
   $("cText").value = ""; $("cErr").textContent = ""; paintCom();
 };
+const IS_WV = /; wv\)/.test(navigator.userAgent) || /AppsGeyser/i.test(navigator.userAgent);
+function showDl(url){ $("dlUrl").value = url; $("dDl").showModal(); }
+$("dlCopy").onclick = async () => {
+  const u = $("dlUrl").value, okMsg = () => toast("Link kopyalandı. Chrome’a yapıştır.");
+  try { await navigator.clipboard.writeText(u); okMsg(); }
+  catch (e) { $("dlUrl").select(); $("dlUrl").setSelectionRange(0, 9999); document.execCommand("copy") ? okMsg() : toast("Linke basılı tutup kopyala."); }
+};
+$("dlOpen").onclick = () => {
+  const u = $("dlUrl").value, m = u.match(/^(https?):\/\/(.*)$/); if (!m) return;
+  const f = document.createElement("iframe"); f.style.display = "none";
+  f.src = `intent://${m[2]}#Intent;scheme=${m[1]};action=android.intent.action.VIEW;S.browser_fallback_url=${encodeURIComponent(u)};end`;
+  document.body.appendChild(f); setTimeout(() => f.remove(), 3000);
+};
 $("fMine").onclick = () => { mine = !mine; $("fMine").setAttribute("aria-pressed", mine); render(); };
 ["q","fSort","fGame","fPlat"].forEach(id => $(id).addEventListener("input", render));
 
@@ -361,7 +383,7 @@ document.addEventListener("click", async e => {
   const cd = e.target.closest("[data-cdel]");
   if (cd) { const { error } = await sb.from("yorumlar").delete().eq("id", cd.dataset.cdel); if (error) return toast(error.message); return paintCom(); }
   const d = e.target.closest("[data-dl]");
-  if (d) { const m = mods.find(x => x.id === d.dataset.dl); if (m) { m.indirme++; sb.rpc("indirme_artir", { mod_id: m.id }); setTimeout(render, 300); } return; }
+  if (d) { if (IS_WV) { e.preventDefault(); showDl(d.href); } const m = mods.find(x => x.id === d.dataset.dl); if (m) { m.indirme++; sb.rpc("indirme_artir", { mod_id: m.id }); setTimeout(render, 300); } return; }
   const x = e.target.closest("[data-del]");
   if (x && confirm("Bu mod silinsin mi?")) {
     const { error } = await sb.from("mods").delete().eq("id", x.dataset.del);
